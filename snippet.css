@@ -1,0 +1,135 @@
+/* SDEV credit badge. Default variant is for dark footers; add --on-light for light ones. */
+.sdev-credit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 16px;
+  white-space: nowrap;
+}
+
+.sdev-glass-badge {
+  --sdev-fg: #f8fafc;
+  --sdev-bg: rgba(255, 255, 255, 0.04);
+  --sdev-border: rgba(255, 255, 255, 0.12);
+  --sdev-label: rgba(255, 255, 255, 0.48);
+  --sdev-arrow: rgba(96, 165, 250, 0.85);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  min-height: 30px;
+  border: 1px solid var(--sdev-border);
+  border-radius: 9999px;
+  background: var(--sdev-bg);
+  color: var(--sdev-fg);
+  font-size: 12px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(108%);
+  backdrop-filter: blur(28px) saturate(210%) contrast(108%);
+  box-shadow:
+    inset 0 1px 1.2px rgba(255, 255, 255, 0.35),
+    inset 0 -1.2px 1.8px rgba(0, 0, 0, 0.45),
+    0 8px 24px -4px rgba(0, 0, 0, 0.4);
+  transition: background 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sdev-glass-badge:hover {
+  background: rgba(30, 58, 138, 0.4);
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 28px -4px rgba(37, 99, 235, 0.35);
+}
+
+.sdev-glass-badge:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.sdev-glass-badge__logo {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__logo {
+  transform: rotate(12deg) scale(1.12);
+}
+
+.sdev-glass-badge__label {
+  color: var(--sdev-label);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__label {
+  color: var(--sdev-fg);
+}
+
+.sdev-glass-badge__name {
+  color: var(--sdev-fg);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sdev-glass-badge__arrow {
+  color: var(--sdev-arrow);
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.22s, color 0.22s;
+}
+
+.sdev-glass-badge:hover .sdev-glass-badge__arrow {
+  color: #60a5fa;
+  transform: translate(1.5px, -1.5px);
+}
+
+/* Light footer variant. */
+.sdev-glass-badge--on-light {
+  --sdev-fg: #0f172a;
+  --sdev-bg: rgba(15, 23, 42, 0.04);
+  --sdev-border: rgba(15, 23, 42, 0.14);
+  --sdev-label: rgba(15, 23, 42, 0.62);
+  --sdev-arrow: #2563eb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 6px 18px -6px rgba(15, 23, 42, 0.22);
+}
+
+.sdev-glass-badge--on-light:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 22px -6px rgba(37, 99, 235, 0.28);
+}
+
+.sdev-glass-badge--on-light .sdev-glass-badge__logo {
+  filter: none;
+}
+
+@media (max-width: 820px) {
+  .sdev-glass-badge {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdev-glass-badge {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
